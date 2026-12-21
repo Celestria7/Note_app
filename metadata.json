@@ -1,0 +1,6 @@
+{
+  "name": "مفكرتي",
+  "description": "تطبيق عربي أنيق بواجهة RTL لإدارة المهام اليومية والمصروفات مع مزامنة سحابية آمنة عبر Firebase وتسجيل الدخول بحساب Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">مفكرتي</string>
+    <string name="app_tagline">مساحتك الهادئة لتنظيم مهامك اليومية ومصروفاتك</string>
+    <string name="nav_tasks">المهام</string>
+    <string name="nav_expenses">المصروفات</string>
+
+    <!-- Auth -->
+    <string name="auth_sign_in_google">المتابعة بحساب Google</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="auth_privacy_note">تُحفظ مهامك ومصروفاتك بشكل خاص وآمن ولا يمكن لأي مستخدم آخر الاطلاع عليها.</string>
+    <string name="auth_feature_tasks">تنظيم المهام اليومية حسب الأولوية</string>
+    <string name="auth_feature_expenses">تتبّع المصروفات اليومية والشهرية بدقة</string>
+    <string name="auth_feature_sync">مزامنة فورية وآمنة مع حساب Google</string>
+    <string name="auth_error_generic">تعذّر تسجيل الدخول. يرجى المحاولة مرة أخرى.</string>
+    <string name="auth_error_no_account">لم يُعثر على حساب Google على هذا الجهاز.</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_sign_out_confirm_title">تسجيل الخروج</string>
+    <string name="auth_sign_out_confirm_body">هل تريد تسجيل الخروج من حسابك؟ ستبقى بياناتك محفوظة بأمان.</string>
+    <string name="account_menu_cd">الحساب</string>
+    <string name="theme_toggle_cd">تبديل المظهر</string>
+
+    <!-- Tasks -->
+    <string name="tasks_title">المهام اليومية</string>
+    <string name="tasks_add">إضافة مهمة</string>
+    <string name="tasks_edit">تعديل المهمة</string>
+    <string name="tasks_search_hint">ابحث في المهام…</string>
+    <string name="tasks_filter_all">الكل</string>
+    <string name="tasks_filter_active">قيد التنفيذ</string>
+    <string name="tasks_filter_completed">مكتملة</string>
+    <string name="tasks_field_title">عنوان المهمة</string>
+    <string name="tasks_field_title_error">يرجى كتابة عنوان واضح للمهمة (1 إلى 160 حرفاً).</string>
+    <string name="tasks_priority_label">الأولوية</string>
+    <string name="priority_high">عالية</string>
+    <string name="priority_medium">متوسطة</string>
+    <string name="priority_low">منخفضة</string>
+    <string name="tasks_empty_title">لا توجد مهام بعد</string>
+    <string name="tasks_empty_body">اضغط على زر «إضافة مهمة» لتسجيل أول مهمة ليومك.</string>
+    <string name="tasks_empty_filtered">لا توجد مهام مطابقة لبحثك أو عامل التصفية.</string>
+    <string name="tasks_delete_title">حذف المهمة</string>
+    <string name="tasks_delete_body">هل أنت متأكد من حذف هذه المهمة نهائياً؟</string>
+    <string name="tasks_stat_total">إجمالي المهام</string>
+    <string name="tasks_stat_active">متبقية</string>
+    <string name="tasks_stat_done">منجزة</string>
+    <string name="tasks_saved_msg">تم حفظ المهمة بنجاح</string>
+    <string name="tasks_deleted_msg">تم حذف المهمة</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">المصروفات</string>
+    <string name="expenses_add">إضافة مصروف</string>
+    <string name="expenses_edit">تعديل المصروف</string>
+    <string name="expenses_search_hint">ابحث في الملاحظات أو الفئة…</string>
+    <string name="expenses_total_today">إجمالي اليوم</string>
+    <string name="expenses_total_month">إجمالي هذا الشهر</string>
+    <string name="expenses_currency">ر.س</string>
+    <string name="expenses_breakdown_title">توزيع مصروفات الشهر</string>
+    <string name="expenses_field_amount">المبلغ</string>
+    <string name="expenses_field_amount_error">يرجى إدخال مبلغ صحيح أكبر من صفر.</string>
+    <string name="expenses_field_category">الفئة</string>
+    <string name="expenses_field_date">التاريخ</string>
+    <string name="expenses_field_note">ملاحظة قصيرة (اختياري)</string>
+    <string name="expenses_field_note_error">الملاحظة طويلة جداً (الحد الأقصى 240 حرفاً).</string>
+    <string name="expenses_pick_date">اختيار التاريخ</string>
+    <string name="expenses_empty_title">لا توجد مصروفات مسجلة</string>
+    <string name="expenses_empty_body">سجّل مصروفاتك اليومية لمتابعة إنفاقك الشهري بسهولة.</string>
+    <string name="expenses_empty_filtered">لا توجد مصروفات مطابقة لبحثك أو الفئة المختارة.</string>
+    <string name="expenses_delete_title">حذف المصروف</string>
+    <string name="expenses_delete_body">هل أنت متأكد من حذف هذا المصروف نهائياً؟</string>
+    <string name="expenses_saved_msg">تم حفظ المصروف بنجاح</string>
+    <string name="expenses_deleted_msg">تم حذف المصروف</string>
+
+    <!-- Categories -->
+    <string name="cat_all">الكل</string>
+    <string name="cat_food">طعام ومشروبات</string>
+    <string name="cat_transport">مواصلات</string>
+    <string name="cat_bills">فواتير</string>
+    <string name="cat_shopping">تسوق</string>
+    <string name="cat_health">صحة</string>
+    <string name="cat_entertainment">ترفيه</string>
+    <string name="cat_other">أخرى</string>
+
+    <!-- Common -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_clear_search">مسح البحث</string>
+    <string name="error_load_data">تعذّر تحميل البيانات حالياً. تحقق من اتصال الإنترنت.</string>
+    <string name="error_save_data">تعذّر حفظ التغييرات. يرجى المحاولة مرة أخرى.</string>
+    <string name="error_delete_data">تعذّر حذف العنصر. يرجى المحاولة مرة أخرى.</string>
+    <string name="error_permission_denied">ليس لديك صلاحية للوصول إلى هذه البيانات.</string>
+    <string name="error_quota_exceeded">تم تجاوز حد الاستخدام اليومي المجاني لقاعدة البيانات. سيتجدد الحد غداً.</string>
+    <string name="cd_task_complete">تحديد المهمة كمكتملة</string>
+    <string name="cd_app_logo">شعار مفكرتي</string>
+</resources>

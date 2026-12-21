@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidTask(data, userId) {
+      return data.keys().hasAll(['userId', 'title', 'priority', 'completed', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'title', 'priority', 'completed', 'createdAt', 'updatedAt'])
+        && data.userId == userId
+        && data.title is string
+        && data.title.trim().size() >= 1
+        && data.title.size() <= 160
+        && data.priority in ['HIGH', 'MEDIUM', 'LOW']
+        && data.completed is bool
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExpense(data, userId) {
+      return data.keys().hasAll(['userId', 'amount', 'category', 'date', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'amount', 'category', 'date', 'note', 'createdAt', 'updatedAt'])
+        && data.userId == userId
+        && (data.amount is int || data.amount is float)
+        && data.amount > 0
+        && data.amount <= 100000000
+        && data.category in ['food', 'transport', 'bills', 'shopping', 'health', 'entertainment', 'other']
+        && data.date is string
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && isValidOptionalString(data, 'note', 240)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow get: if isOwner(userId) && isValidId(taskId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidId(taskId)
+        && isValidTask(request.resource.data, userId)
+        && isValidTimestamp(request.resource.data.createdAt);
+      allow update: if isOwner(userId)
+        && isValidId(taskId)
+        && isValidTask(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'priority', 'completed', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(taskId);
+    }
+
+    match /users/{userId}/expenses/{expenseId} {
+      allow get: if isOwner(userId) && isValidId(expenseId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidId(expenseId)
+        && isValidExpense(request.resource.data, userId)
+        && isValidTimestamp(request.resource.data.createdAt);
+      allow update: if isOwner(userId)
+        && isValidId(expenseId)
+        && isValidExpense(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['amount', 'category', 'date', 'note', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(expenseId);
+    }
+  }
+}

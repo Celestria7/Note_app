@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user-owned daily task stored under /users/{userId}/tasks/{taskId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the task owner." },
+        "title": { "type": "string", "description": "Task title (1-160 characters)." },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Task priority level." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last update timestamp." }
+      },
+      "required": ["userId", "title", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A user-owned expense record stored under /users/{userId}/expenses/{expenseId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the expense owner." },
+        "amount": { "type": "number", "description": "Positive expense amount." },
+        "category": { "type": "string", "enum": ["food", "transport", "bills", "shopping", "health", "entertainment", "other"], "description": "Expense category identifier." },
+        "date": { "type": "string", "description": "Expense date in yyyy-MM-dd format." },
+        "note": { "type": "string", "description": "Optional short note (0-240 characters)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last update timestamp." }
+      },
+      "required": ["userId", "amount", "category", "date", "createdAt", "updatedAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Per-user isolated daily tasks."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Per-user isolated expense records."
+    }
+  }
+}
